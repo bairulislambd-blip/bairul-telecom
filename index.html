@@ -1,0 +1,113 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bairul Telecom</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f5f9;
+ color:#172554;
+}
+header{
+ background:#075985;
+ color:white;
+ padding:22px;
+ text-align:center;
+}
+main{padding:16px}
+.card{
+ background:white;
+ padding:18px;
+ margin:12px 0;
+ border-radius:12px;
+ box-shadow:0 2px 8px #0001;
+}
+h2{font-size:19px}
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+}
+.number{font-size:24px;font-weight:bold;color:#0284c7}
+button{
+ background:#0284c7;
+ color:white;
+ border:0;
+ padding:13px;
+ border-radius:8px;
+ width:100%;
+ font-size:16px;
+}
+input{
+ width:100%;
+ padding:13px;
+ margin:7px 0;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+}
+</style>
+</head>
+<body>
+<header>
+<h2>BAIRUL TELECOM</h2>
+<p>ব্যবসা হিসাব ব্যবস্থাপনা</p>
+</header>
+<main>
+<div class="grid">
+<div class="card">
+বাকি টাকা
+<div class="number">৳ 0</div>
+</div>
+<div class="card">
+জমা টাকা
+<div class="number">৳ 0</div>
+</div>
+<div class="card">
+মোট কাস্টমার
+<div class="number">0</div>
+</div>
+<div class="card">
+আজকের বিক্রি
+<div class="number">৳ 0</div>
+</div>
+</div>
+
+<div class="card">
+<h2>নতুন কাস্টমার যোগ করুন</h2>
+<input id="name" placeholder="কাস্টমারের নাম">
+<input id="phone" placeholder="মোবাইল নম্বর">
+<input id="due" type="number" placeholder="বাকি টাকা">
+<button onclick="addCustomer()">কাস্টমার যোগ করুন</button>
+</div>
+
+<div class="card">
+<h2>কাস্টমার তালিকা</h2>
+<div id="customers">কোনো কাস্টমার যোগ করা হয়নি।</div>
+</div>
+</main>
+
+<script>
+function addCustomer(){
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const due=Number(document.getElementById('due').value);
+ if(!name || !phone){
+ alert('নাম ও মোবাইল নম্বর দিন');
+ return;
+ }
+ const list=document.getElementById('customers');
+ const item=document.createElement('p');
+ item.textContent=name+' | '+phone+' | বাকি: ৳'+due;
+ list.appendChild(item);
+ document.getElementById('name').value='';
+ document.getElementById('phone').value='';
+ document.getElementById('due').value='';
+}
+</script>
+</body>
+</html>
