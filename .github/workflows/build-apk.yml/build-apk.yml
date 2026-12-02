@@ -1,6 +1,6 @@
 
 
-name: Build Bairul Telecom APK
+ name: Build Bairul Telecom APK
 
 on:
   workflow_dispatch:
