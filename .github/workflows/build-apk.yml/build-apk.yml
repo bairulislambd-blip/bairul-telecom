@@ -1,5 +1,3 @@
-
-
 name: Build Bairul Telecom APK
 
 on:
@@ -38,7 +36,7 @@ jobs:
 
       - name: Extract project ZIP
         run: |
-          mkdir android-project
+          mkdir -p android-project
           unzip -q bairul_telecom_github_ready.zip -d android-project
 
       - name: Build APK
